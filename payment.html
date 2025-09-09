@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpiceDelight - Payment</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #E67A00;  /* Saffron */
+            --secondary-color: #138808;  /* Green */
+            --dark-color: #3E2723;  /* Dark brown */
+            --light-color: #FFF5E6;  /* Cream */
+            --accent-color: #FFD700;  /* Gold */
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .payment-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .payment-container h1 {
+            font-family: 'Kalam', cursive;
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .payment-container p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .payment-amount {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .payment-amount::before {
+            content: '₹';
+            margin-right: 5px;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .payment-option-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark-color);
+            text-decoration: none; /* For anchor tags */
+        }
+
+        .payment-option-btn:hover {
+            background-color: #eee;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .payment-option-btn i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .payment-option-btn img {
+            height: 24px; /* Adjust as needed */
+            margin-right: 10px;
+        }
+
+        .upi-details {
+            background-color: #f0f8ff; /* Light blue background */
+            border: 1px solid #cceeff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            display: none; /* Hidden by default */
+        }
+
+        .upi-details.active {
+            display: block;
+        }
+
+        .upi-details h3 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .upi-details p {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .upi-qr-code {
+            width: 180px; /* Size of the QR code */
+            height: 180px;
+            margin: 20px auto; /* Center the QR code */
+            border: 1px solid #ddd;
+            padding: 5px;
+            background-color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .upi-qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .back-to-home {
+            margin-top: 30px;
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-to-home:hover {
+            text-decoration: underline;
+        }
+
+        /* Notification styles (copied from index.html) */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            z-index: 3000;
+            animation: slideIn 0.3s ease forwards;
+            opacity: 0;
+            transform: translateY(100px);
+        }
+
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .notification.hide {
+            animation: slideOut 0.3s ease forwards;
+        }
+
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(100px); }
+        }
+
+        .notification.warning {
+            background-color: var(--warning-color);
+        }
+
+        .notification.error {
+            background-color: var(--primary-color);
+        }
+
+        .notification i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 600px) {
+            .payment-container {
+                padding: 25px;
+            }
+            .payment-container h1 {
+                font-size: 2rem;
+            }
+            .payment-amount {
+                font-size: 1.8rem;
+            }
+            .payment-option-btn {
+                font-size: 1rem;
+                padding: 12px 15px;
+            }
+            .upi-details {
+                padding: 15px;
+            }
+            .upi-details h3 {
+                font-size: 1.2rem;
+            }
+            .upi-details p {
+                font-size: 0.9rem;
+            }
+            .upi-qr-code {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <h1>Complete Your Payment</h1>
+        <p>Your order is almost complete! Please choose your preferred payment method below.</p>
+        <div class="payment-amount" id="display-total-amount">₹0.00</div>
+
+        <div class="payment-options">
+            <!-- Only UPI QR Code button -->
+            <button class="payment-option-btn" data-method="upi-qr">
+                <img src="https://logodix.com/logo/1645140.png" alt="UPI Logo" style="height: 28px;"> Scan & Pay with UPI
+            </button>
+            
+        </div>
+
+        <!-- UPI Details Section (now only for QR) -->
+        <div class="upi-details" id="upi-details-section">
+            <h3>Scan to Pay</h3>
+            <p id="upi-instructions">Scan the QR code below using any UPI app  to complete your payment.</p>
+            
+            <!-- QR Code Display - UPDATED SRC HERE -->
+            <div class="upi-qr-code" id="upi-qr-code-display">
+                <!-- REPLACE 'images/upi_qr_code.png' WITH THE ACTUAL PATH TO YOUR QR CODE IMAGE -->
+                <img src="qrcode.jpeg" alt="UPI QR Code" id="qr-code-img">
+            </div>
+
+            <p style="margin-top: 15px; font-size: 0.9em; color: var(--warning-color);">
+                <i class="fas fa-exclamation-triangle"></i> Important: Your order will be confirmed only after manual verification of payment so please pay correctly and honestly same amount of your order otherwise your order will be canceled and payment can not be refund.
+            </p>
+            <button class="copy-upi-btn" id="upi-id-paid-btn" style="background-color: var(--primary-color);">
+                I have Paid (Simulated)
+            </button>
+        </div>
+
+        <a href="index.html" class="back-to-home">Back to Home</a>
+    </div>
+
+    <div id="notification-area"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const displayTotalAmount = document.getElementById('display-total-amount');
+            const paymentOptionBtns = document.querySelectorAll('.payment-option-btn');
+            const notificationArea = document.getElementById('notification-area');
+            const upiDetailsSection = document.getElementById('upi-details-section');
+            const upiIdPaidBtn = document.getElementById('upi-id-paid-btn');
+            const qrCodeImg = document.getElementById('qr-code-img');
+            const upiInstructions = document.getElementById('upi-instructions');
+
+            // --- CONFIGURE YOUR UPI ID HERE (These are no longer used for QR generation, but kept for reference if needed elsewhere) ---
+            const YOUR_UPI_ID = "##########"; // <--- REPLACE WITH YOUR ACTUAL UPI ID
+            const YOUR_NAME_FOR_UPI = "SpiceDlight"; // <--- OPTIONAL: Your name for UPI
+            // ----------------------------------
+
+            // Function to show notifications (copied from index.html)
+            function showNotification(type, message) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = message;
+                
+                notificationArea.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.classList.add('hide');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 3000);
+            }
+
+            // Get total amount from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const totalAmount = urlParams.get('amount');
+            let currentAmount = 0; // Store the parsed amount
+
+            if (totalAmount) {
+                currentAmount = parseFloat(totalAmount);
+                displayTotalAmount.textContent = currentAmount.toFixed(2);
+            } else {
+                displayTotalAmount.textContent = '0.00';
+                showNotification('warning', '<i class="fas fa-exclamation-triangle"></i> No amount specified. Please go back to the cart.');
+            }
+
+            // The generateUpiQrCodeUrl function is removed as we are using a static image.
+            /*
+            function generateUpiQrCodeUrl(upiId, name, amount) {
+                const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount.toFixed(2)}&cu=INR`;
+                const qrCodeApiUrl = `https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=${encodeURIComponent(upiLink)}`;
+                return qrCodeApiUrl;
+            }
+            */
+
+            paymentOptionBtns.forEach(button => {
+                button.addEventListener('click', function() {
+                    const method = this.getAttribute('data-method');
+                    
+                    if (currentAmount <= 0) {
+                        showNotification('warning', '<i class="fas fa-exclamation-triangle"></i> Cannot process payment for zero amount.');
+                        return;
+                    }
+
+                    // Hide UPI details section by default
+                    upiDetailsSection.classList.remove('active');
+                    qrCodeImg.style.display = 'none'; // Hide QR code by default initially
+
+                    if (method === 'upi-qr') {
+                        // No need to generate QR URL or set qrCodeImg.src dynamically
+                        // The src is already set in the HTML to your static image.
+                        qrCodeImg.style.display = 'block'; // Show the pre-loaded QR code image
+                        upiDetailsSection.classList.add('active');
+                        upiInstructions.textContent = 'Scan the QR code below using any UPI app to complete your payment.';
+                        showNotification('info', '<i class="fas fa-info-circle"></i> Scan the QR code to pay.');
+                    } else {
+                        showNotification('success', `<i class="fas fa-check-circle"></i> Processing payment of ₹${currentAmount.toFixed(2)} via ${method.toUpperCase().replace('-', ' ')}...`);
+
+                        // Simulate payment processing delay for other methods
+                        setTimeout(() => {
+                            localStorage.removeItem('spicedelightCart'); // Clear cart from localStorage
+                            showNotification('success', '<i class="fas fa-check-circle"></i> Payment successful! Redirecting to home...');
+                            
+                            setTimeout(() => {
+                                window.location.href = 'index.html'; 
+                            }, 1500); 
+                            
+                        }, 2000); 
+                    }
+                });
+            });
+
+            // Simulate "I have Paid" button for UPI QR method
+            upiIdPaidBtn.addEventListener('click', function() {
+                if (currentAmount <= 0) {
+                    showNotification('warning', '<i class="fas fa-exclamation-triangle"></i> Cannot confirm payment for zero amount.');
+                    return;
+                }
+
+                showNotification('success', `<i class="fas fa-check-circle"></i> Payment of ₹${currentAmount.toFixed(2)} marked as paid. Awaiting manual verification.`);
+                
+                localStorage.removeItem('spicedelightCart'); // Clear cart from localStorage
+                
+                setTimeout(() => {
+                    showNotification('success', '<i class="fas fa-check-circle"></i> Order confirmed! Redirecting to home.');
+                    window.location.href = 'index.html'; 
+                }, 3000); 
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpiceDelight - Authentic Indian Food Delivery</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #E67A00;  /* Saffron */
+            --secondary-color: #138808;  /* Green */
+            --dark-color: #3E2723;  /* Dark brown */
+            --light-color: #FFF5E6;  /* Cream */
+            --accent-color: #FFD700;  /* Gold */
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Kalam', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .logo-text span {
+            color: var(--primary-color);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-icon:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-links li::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links li:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-left: 20px;
+            transition: var(--transition);
+        }
+
+        .hamburger:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1585032225831-d3a8f46d3357?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            margin-top: 70px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Kalam', cursive;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(230, 122, 0, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #cc6d00;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 122, 0, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(19, 136, 8, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background-color: #107507;
+            box-shadow: 0 8px 20px rgba(19, 136, 8, 0.6);
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            font-family: 'Kalam', cursive;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover .menu-item-img img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-info {
+            padding: 20px;
+        }
+
+        .menu-item-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .menu-item-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            min-height: 50px;
+        }
+
+        .menu-item-info .price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item-info .price span {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .menu-item-info .price span::before {
+            content: '₹'; /* Indian Rupee symbol */
+            margin-right: 2px;
+        }
+
+        .add-to-cart {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background-color: #107507;
+            transform: scale(1.05);
+        }
+
+        /* Special Offers Banner */
+        .offers-banner {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            margin-bottom: -30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .offers-banner p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .offers-banner .highlight {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin: 0 5px;
+            font-weight: 600;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            padding: 100px 0 80px;
+            background-color: var(--light-color);
+        }
+
+        .payment-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .payment-logo {
+            width: 100px;
+            height: 60px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            padding: 10px;
+        }
+
+        .payment-logo:hover {
+            transform: translateY(-5px);
+        }
+
+        .payment-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Kalam', cursive;
+        }
+
+        .contact-info h3::after, .contact-form h3::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .contact-info ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .contact-info ul li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info ul li i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary-color);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(230, 122, 0, 0.2);
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Kalam', cursive;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-col p {
+            margin-bottom: 15px;
+            color: #bbb;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .newsletter-form input {
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: var(--border-radius);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            overflow-y: auto;
+            transition: all 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+
+        .cart-modal.active {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            background-color: white;
+            z-index: 10;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            font-family: 'Kalam', cursive;
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            padding: 20px;
+            min-height: calc(100% - 200px);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 50px 0;
+            color: #666;
+        }
+
+        .cart-empty i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .cart-empty p {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .cart-item-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price::before {
+            content: '₹';
+            margin-right: 2px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .cart-item-quantity button {
+            width: 30px;
+            height: 30px;
+            background-color: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .cart-item-quantity button:hover {
+            background-color: #eee;
+        }
+
+        .cart-item-quantity span {
+            width: 30px;
+            text-align: center;
+        }
+
+        .remove-item {
+            color: #e67a00;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-total {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            position: sticky;
+            bottom: 0;
+            background-color: white;
+        }
+
+        .cart-total h4 {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .cart-total h4 span {
+            color: var(--primary-color);
+        }
+
+        .cart-total h4 span::before {
+            content: '₹';
+            margin-right: 2px;
+        }
+
+        .cart-total .btn {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1500;
+            backdrop-filter: blur(3px);
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            z-index: 3000;
+            animation: slideIn 0.3s ease forwards;
+            opacity: 0;
+            transform: translateY(100px);
+        }
+
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .notification.hide {
+            animation: slideOut 0.3s ease forwards;
+        }
+
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(100px); }
+        }
+
+        .notification.warning {
+            background-color: var(--warning-color);
+        }
+
+        .notification.error {
+            background-color: var(--primary-color);
+        }
+
+        .notification i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                animation: slideDown 0.3s ease forwards;
+            }
+
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                padding: 10px 0;
+            }
+
+            .nav-links li::after {
+                left: 50%;
+                transform: translateX(-50%) scaleX(0);
+                transition: var(--transition);
+                width: 20px;
+            }
+
+            .nav-links li:hover::after {
+                transform: translateX(-50%) scaleX(1);
+                width: 20px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 70vh;
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .menu-item {
+                max-width: 100%;
+            }
+
+            .cart-modal {
+                max-width: 90%;
+            }
+
+            .payment-logo {
+                width: 80px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .offers-banner p {
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                height: 60vh;
+                min-height: 350px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-logos {
+                gap: 15px;
+            }
+
+            .payment-logo {
+                width: 70px;
+                height: 45px;
+            }
+
+            .cart-modal {
+                max-width: 100%;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-utensils"></i>
+                <div class="logo-text">Spice<span>Delight</span></div>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#payment">Payment</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+                <div class="cart-icon" id="cart-toggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Authentic Indian Flavors Delivered to Your Doorstep</h1>
+                <p>Experience the rich taste of India with our carefully prepared dishes made with traditional recipes and fresh ingredients</p>
+                <a href="#menu" class="btn">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Banner -->
+    <div class="offers-banner">
+        <div class="container">
+            <p>Special Offer: Get <span class="highlight">20% OFF</span> on your first order! Use code <span class="highlight">SPICE20</span></p>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Delicious Menu</h2>
+                <p>A culinary journey through the flavors of India</p>
+            </div>
+            <div class="menu-items" id="menu-items">
+                <!-- Menu items will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="payment-methods" id="payment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Easy Payment Options</h2>
+                <p>We accept all popular Indian payment methods</p>
+            </div>
+            <div class="payment-logos">
+                <div class="payment-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa payment logo">
+                </div>
+                <div class="payment-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard payment logo">
+                </div>
+                <div class="payment-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" alt="Google Pay payment logo">
+                </div>
+                <div class="payment-logo">
+                    <img src="https://i.pinimg.com/originals/ae/5f/e3/ae5fe3dc423e44c0ddbef5dc64fa356b.png" alt="PhonePe payment logo">
+                </div>
+                <div class="payment-logo">
+                    <img src="https://isrgpublishers.com/wp-content/uploads/2023/07/paytm-logo.jpg" alt="Paytm payment logo">
+                </div>
+                <div class="payment-logo">
+                    <img src="https://logodix.com/logo/1645140.png" alt="UPI payment logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>We're here to serve you better</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Our Information</h3>
+                    <p>Have questions about our menu, delivery options, or anything else? Our customer care team is happy to help you.</p>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Spice Street, Buxar, Bihar 802101</li>
+                        <li><i class="fas fa-phone"></i> +91 91232176631</li>
+                        <li><i class="fas fa-envelope"></i> contact@spicedelight.com</li>
+                        <li><i class="fas fa-clock"></i> Open daily from 10:00 AM to 10:30 PM</li>
+                    </ul>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contact-form">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <input type="email" id="email" placeholder="Your Email" required>
+                        <input type="tel" id="phone" placeholder="Your Mobile Number" pattern="[0-9]{10}" required>
+                        <textarea id="message" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>About SpiceDelight</h3>
+                    <p>SpiceDelight brings authentic Indian cuisine to your doorstep, prepared with traditional recipes and the freshest ingredients. Our mission is to share the rich flavors of India with food lovers everywhere.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#payment">Payment Options</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Delivery States</h3>
+                    <ul>
+                        <li><a href="#">Bihar</a></li>
+                        <li><a href="#">Uttar Pradesh</a></li>
+                        <li><a href="#">Jharkhand</a></li>
+                        <li><a href="#">Chandigarh</a></li>
+                        <li><a href="#">Delhi</a></li>
+                        <li><a href="#">Uttrakhand</a></li>
+                        <li><a href="#">West Bengal</a></li>
+                        <li><a href="#">Haryana</a></li>
+                        <li><a href="#">Punjab</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get updates on new menu items and special offers</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit" class="btn" style="padding: 10px 15px; width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 SpiceDelight - Indian Food Delivery. All Rights Reserved.<br>Developer - <a href="https://www.instagram.com/gopal_pandey_1/" style="color: red; text-decoration: none;">@GopalPandey1</a> 
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Your Order Cart</h3>
+            <span class="close-cart" id="close-cart"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            <h4>Subtotal: <span id="cart-subtotal">₹0.00</span></h4>
+            <h4>Delivery Fee: <span>₹49.00</span></h4>
+            <h4>Total: <span id="cart-total-amount">₹49.00</span></h4>
+            <!-- Changed from <a> to <button> and added id -->
+            <button type="button" class="btn" id="proceed-to-checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Notification -->
+    <div id="notification-area"></div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menu items data - Indian cuisine
+            const menuItems = [
+                {
+                    id: 1,
+                    name: "Tandoori Samosa",
+                    description: "Tender samosa cooked in a rich oil ,filled with aromatic and spicy fillings. <br>(10 pieces)",
+                    price: 149,
+                    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                    alt: "Tandoori samosa  with gravy in a bowl"
+                },
+                {
+                    id: 2,
+                    name: "Paneer Tikka",
+                    description: "Grilled cottage cheese marinated in spices and yogurt, served with mint chutney.<br>(1 plate)",
+                    price: 190,
+                    image: "https://2.bp.blogspot.com/-KMnil23Roqs/UYfS_171LEI/AAAAAAAACvc/QKqeRyKzok8/s1600/DSC_0038.JPG",
+                    alt: "Paneer tikka skewers with mint chutney"
+                },
+                {
+                    id: 3,
+                    name: "VEG Biryani",
+                    description: "Fragrant basmati rice cooked with Vegetables and aromatic spices, served with raita.<br>(0.5 kg)",
+                    price: 119,
+                    image: "https://www.madhuseverydayindian.com/wp-content/uploads/2022/11/easy-vegetable-biryani.jpg",
+                    alt: "Hyderabadi biryani in a bowl"
+                },
+                {
+                    id: 4,
+                    name: "Masala Dosa",
+                    description: "Crispy rice crepe stuffed with spiced potato filling, served with sambar and chutney.<br>(1 plate)",
+                    price: 129,
+                    image: "https://www.newsmagnify.com/wp-content/uploads/2022/01/masala-dosa-recipe.jpg",
+                    alt: "Crispy masala dosa with chutney"
+                },
+                {
+                    id: 5,
+                    name: "Chole Bhature",
+                    description: "Spicy chickpea curry served with deep-fried fluffy bread.<br>(1 plate)",
+                    price: 149,
+                    image: "https://i0.wp.com/bakaasur.com/wp-content/uploads/2022/12/chole-bhature.jpg?w=1200&ssl=1",
+                    alt: "Chole bhature served on a plate"
+                },
+                {
+                    id: 6,
+                    name: "Dal Tadka",
+                    description: "Yellow lentils tempered with ghee, garlic and aromatic spices, served with rice.<br>(1 plate)",
+                    price: 119,
+                    image: "https://foodiewish.com/wp-content/uploads/2020/07/Yellow-Dal-Tadka-Recipe.jpg",
+                    alt: "Dal tadka in a bowl with rice"
+                },
+                {
+                    id: 7,
+                    name: "Pav Bhaji",
+                    description: "Spicy mashed vegetable curry served with butter-toasted buns.<br>(1 plate)",
+                    price: 139,
+                    image: "https://img.freepik.com/premium-photo/cheese-pav-bhaji-recipe-is-street-food-bhajipav-recipe-with-addition-cheese_466689-86301.jpg?w=1380",
+                    alt: "Pav bhaji with buttered buns"
+                },
+                {
+                    id: 8,
+                    name: "Gulab Jamun",
+                    description: "Soft milk solids dumplings soaked in sugar syrup, a classic Indian dessert.<br>(7 piece)",
+                    price: 89,
+                    image: "https://images.slurrp.com/prod/articles/1m5e86yy5vl.webp",
+                    alt: "Gulab jamun dessert in a bowl"
+                },
+                {
+                    id: 9,
+                    name: "Rasmalai",
+                    description: "Soft creamy solids dumplings soaked in sugar syrup, a classic Indian dessert.<br>(5 piece)",
+                    price: 95,
+                    image: "https://shaadiwish.com/blog/wp-content/uploads/2023/02/Rasmalai.jpg",
+                    alt: "Rasmalai dessert in a bowl"
+                },
+                {
+                    id: 10,
+                    name: "Litti Chokha",
+                    description: "Traditional Bihari food loved by all indians , medium sized ball filled with spicy filling and soked into Ghee.<br>(5 piece)",
+                    price: 75,
+                    image: "https://manjulaskitchen.com/wp-content/uploads/litti_chokha.jpg",
+                    alt: "Litti Chokha in a bowl"
+                },
+                {
+                    id: 11,
+                    name: "Hakka Noodles",
+                    description: "Tasty and delecious fried noodles made in soya souce, too spicy.<br>(1 plate)",
+                    price: 60,
+                    image: "https://www.whiskaffair.com/wp-content/uploads/2020/03/Hakka-Noodles-2-3.jpg",
+                    alt: "Hakka Noodles in a bowl"
+                },
+                {
+                    id: 12,
+                    name: "Dumplings",
+                    description: "Fabulous and delecious dumplins made with healthy ingrediants , too yummy!<br>(1 plate)",
+                    price: 80,
+                    image: "https://i.pinimg.com/originals/45/83/fd/4583fd10914866156e6e195378bc1f65.jpg",
+                    alt: "Dumplings in a bowl"
+                },
+                {
+                    id: 13,
+                    name: "Dhokla",
+                    description: "Rajasthani traditional food Dhokla , made with healthy and tasty ingrediants.<br>(1 plate)",
+                    price: 75,
+                    image: "https://www.cookwithnabeela.com/wp-content/uploads/2024/02/KhamanDhokla1.webp",
+                    alt: "Dhokla in a bowl"
+                },
+                {
+                    id: 14,
+                    name: "Veg Burgar",
+                    description: "Fully loaded burgar with vegies , nutritious and healthy burgar .<br>(1 piece)",
+                    price: 55,
+                    image: "https://www.blondelish.com/wp-content/uploads/2019/02/Easy-Veggie-Burger-Recipe-Vegan-Healthy-9.jpg",
+                    alt: "Burgar in a bowl"
+                },
+                {
+                    id: 15,
+                    name: "Sandwich",
+                    description: "Veg Sandwich fully loaded with vegies and sauces , creampie and tasty.<br>(1 plate)",
+                    price: 65,
+                    image: "https://www.southernliving.com/thmb/UW4kKKL-_M3WgP7pkL6Pb6lwcgM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Ham_Sandwich_011-1-49227336bc074513aaf8fdbde440eafe.jpg",
+                    alt: "Sandwich in a bowl"
+                },
+                {
+                    id: 16,
+                    name: "Manchurian",
+                    description: "Veg manchurian fully loaded with vegies and sauces , creampie and tasty.<br>(1 plate)",
+                    price: 60,
+                    image: "https://img.freepik.com/premium-photo/veg-manchurian-popular-indochinese-food-made-cauliflower-florets-other-vegetable-served-white-plate-rustic-wooden-table-selective-focus_726363-656.jpg?w=1380",
+                    alt: "manchurian in a bowl"
+                },
+                {
+                    id: 17,
+                    name: "Pasta",
+                    description: "Veg Pasta  loaded with vegies and sauces , creampie and tasty.<br>(1 plate)",
+                    price: 80,
+                    image: "https://i.ytimg.com/vi/iQ38VKAjQgo/maxresdefault.jpg",
+                    alt: "Pasta in a bowl"
+                },
+                {
+                    id: 18,
+                    name: "Rajma Chawal",
+                    description: "Rajma beans and rice with spicy souce , tasy and  spicy.<br>(1 plate)",
+                    price: 90,
+                    image: "https://www.secondrecipe.com/wp-content/uploads/2017/08/rajma-chawal-1.jpg",
+                    alt: "Rajma Chawal in a bowl"
+                },
+                {
+                    id: 19,
+                    name: "Ice Cream",
+                    description: "Vanilla and blue berry flavoured ice cream , sweet and tasy.<br>(1 plate)",
+                    price: 140,
+                    image: "https://sugaryums.com/wp-content/uploads/2023/05/Ube-Ice-Cream-Recipe-Cover-SugarYums.jpg",
+                    alt: "Ice cream in a cup"
+                },
+                {
+                    id: 20,
+                    name: "Black Coffee",
+                    description: "Black coffee made with dark coffee beans , feel energetic .<br>(1 Cup)",
+                    price: 60,
+                    image: "https://www.healthifyme.com/blog/wp-content/uploads/2019/09/Black-coffee-feature-image.jpg",
+                    alt: "Black Coffee in a cup"
+                },
+                {
+                    id: 21,
+                    name: "Cold Coffee",
+                    description: "Cold coffee made with dark coffee beans , feel energetic .<br>(1 Cup)",
+                    price: 85,
+                    image:"https://www.everydaycheapskate.com/wp-content/uploads/cold-brew-iced-coffee.jpg",
+                    alt: "Cold Coffee in a cup"
+                },
+                {
+                    id: 22,
+                    name: "Thekua",
+                    description: "Sweet snack thekua made with floor,sugar,dry fruits,ghee,and healthy ingrediants.<br>(10 piece)",
+                    price: 120,
+                    image:"https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2020/11/thekua-1605597528.jpg",
+                    alt: "Thekua in a plate"
+                },
+                {
+                    id: 23,
+                    name: "Jalebi",
+                    description: "Sweet Jalebi made with cheakpea floor,sugar,dry fruits,ghee,and healthy ingrediants.<br>(1 plate)",
+                    price: 70,
+                    image:"https://www.curryflow.com/wp-content/uploads/2019/09/Jalebi-Recipe-1.jpg",
+                    alt: "jalebi in a plate"
+                },
+                {
+                    id: 24,
+                    name: "Launglatta",
+                    description: "Sweet Launglatta made with  floor,sugar,dry fruits,khoaa,ghee,and healthy ingrediants.<br>(1 plate)",
+                    price: 99,
+                    image:"https://i.ytimg.com/vi/izWJIzepxkY/maxresdefault.jpg",
+                    alt: "Launglatta in a plate"
+                },
+                {
+                    id: 25,
+                    name: "Special Mushroom",
+                    description: "Delicious mushroom made with spiciness and sweetness both with healthy ingrediants.<br>(1 plate)",
+                    price: 209,
+                    image:"https://www.eatwell101.com/wp-content/uploads/2021/08/sauteed-garlic-butter-mushrooms-recipe.jpg",
+                    alt: "Mushroom in a plate"
+                },
+                {
+                    id: 26,
+                    name: "Desi Bajka",
+                    description: "Tasty and spicy Bajka made of different vegetables with healthy ingrediants.<br>(1 plate)",
+                    price: 99,
+                    image:"https://i.ytimg.com/vi/NqtCienkGWU/maxresdefault.jpg",
+                    alt: "Bajka in a plate"
+                },
+                {
+                    id: 27,
+                    name: "Kofta",
+                    description: "Tasty and spicy Kofta made of different vegetables with healthy ingrediants.<br>(1 plate)",
+                    price: 129,
+                    image:"https://cdn1.foodviva.com/static-content/food-images/lunch-recipes/lauki-kofta-curry/lauki-kofta-curry.jpg",
+                    alt: "Kofta in a plate"
+                },
+                {
+                    id: 28,
+                    name: "Aloo Paratha",
+                    description: "Tasty Aaloo Paratha made of flour and Potato with healthy ingrediants and spices.<br>(3 piece)",
+                    price: 99,
+                    image:"https://www.pavaniskitchen.com/wp-content/uploads/2022/08/aloo-ka-paratha-.jpg",
+                    alt: "Aaloo paratha in a plate"
+                },
+                {
+                    id: 29,
+                    name: "Gojha",
+                    description: "indian dumpling made of flour and vegetables with healthy ingrediants and spices.<br>(1 plate)",
+                    price: 109,
+                    image:"https://i.ytimg.com/vi/KWoyOLuU9NI/maxresdefault.jpg",
+                    alt: "Gojha in a plate"
+                },
+                {
+                    id: 30,
+                    name: "Malpua",
+                    description: "Sweet indian desert malpua made of Khoa , flour , sugar and milk with dry fruits.<br>(1 plate)",
+                    price: 129,
+                    image:"https://frombowltosoul.com/wp-content/uploads/2019/03/Malpua-12.jpg",
+                    alt: "Malpua in a plate"
+                },
+                {
+                    id: 31,
+                    name: "Indian Thali",
+                    description: "Indian thali filled with many delicious food items of different locations.<br>(1 plate)",
+                    price: 599,
+                    image:"https://i.pinimg.com/originals/e1/da/d5/e1dad5315972c8a9db86fb01d69c7ecb.jpg",
+                    alt: "indian thali in a plate"
+                },
+                {
+                    id: 32,
+                    name: "South indian thali",
+                    description: "South indian thali filled with many delicious food items of different locations.<br>(1 plate)",
+                    price: 399,
+                    image:"https://static.wixstatic.com/media/f4fac8_7aba4bcef7154f8c962fce4309aface0~mv2_d_3720_3806_s_4_2.png/v1/fill/w_600,h_614,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/f4fac8_7aba4bcef7154f8c962fce4309aface0~mv2_d_3720_3806_s_4_2.png",
+                    alt: "south food in a plate"
+                },
+                {
+                    id: 33,
+                    name: "North indian thali",
+                    description: "North indian thali filled with many delicious food items of different locations.<br>(1 plate)",
+                    price: 399,
+                    image:"https://media.istockphoto.com/id/464597982/photo/indian-thali-indian-food.jpg?s=612x612&w=0&k=20&c=DtzloV4_NnVJNpG96CpM2_DSYb97imp0S959DFzcM9A=",
+                    alt: "North food in a plate"
+                },
+                {
+                    id: 34,
+                    name: "Kheer",
+                    description: "indian sweet Kheer made of rice , milk , dry fruites , khoya and healthy ingredients.<br>(1 bowl)",
+                    price: 99,
+                    image:"https://www.cookwithkushi.com/wp-content/uploads/2019/10/best_rice_kheer_recipe_doodh_pak.jpg",
+                    alt: "Kheer in a plate"
+                },
+                {
+                    id: 35,
+                    name: "Sewaiyaan",
+                    description: "indian sweet sewaiyann made of flour noodles , milk , dry fruites , khoya and healthy ingredients.<br>(1 bowl)",
+                    price: 79,
+                    image:"https://images.herzindagi.info/image/2021/May/sewaiyaan-eid.jpg",
+                    alt: "Sewaiyaan in a plate"
+                },
+                {
+                    id: 36,
+                    name: "Sabudana Kheer",
+                    description: "indian sweet Kheer made of sabudana , milk , dry fruites , khoya and healthy ingredients eaten in Fast.<br>(1 bowl)",
+                    price: 109,
+                    image:"https://wbcdn.in/assets/img/uploads/mywb/uploads/2017/jan/img_e2009b1d3ca4aee6e875605ac89596b78220bd54.jpg",
+                    alt: "Kheer in a plate"
+                },
+                {
+                    id: 37,
+                    name: "Roti Sabji",
+                    description: "indian casual healthy food roti sabji .<br>(10 roti and sabji)",
+                    price: 99,
+                    image:"https://media.istockphoto.com/photos/dal-roti-and-sabji-picture-id1164476221?k=6&m=1164476221&s=170667a&w=0&h=SR_-2Lun34ZB3_G5kbiAbzborOGP-WVehKBmB2l67GY=",
+                    alt: "roti in a plate"
+                },
+                {
+                    id: 38,
+                    name: "Puri sabji",
+                    description: "Puri sabji made with flour , Vegetables and spices which makes your day.<br>(1 plate)",
+                    price: 85,
+                    image:"https://www.mygingergarlickitchen.com/wp-content/rich-markup-images/1x1/1x1-aloo-poori-recipe-puri-sabji-recipe-video-aloo-ki-rasewali-sabzi-with-puri.jpg",
+                    alt: "puri in a plate"
+                },
+                {
+                    id: 39,
+                    name: "Kachori",
+                    description: "indian kachori made with flour,dal,and healthy ingredients served with chhole.<br>(1 plate)",
+                    price: 85,
+                    image:"https://img-global.cpcdn.com/recipes/6bf85d6214968c6d/680x482cq70/club-kachori-sabzi-kolkatas-special-street-food-recipe-main-photo.jpg",
+                    alt: "Kachori in a plate"
+                },
+                {
+                    id: 40,
+                    name: "Tea",
+                    description: "indian tea made just to make your day fresh.<br>(1 cup)",
+                    price: 50,
+                    image:"https://www.naturalhealth365.com/wp-content/uploads/2015/02/herb-tea.jpg",
+                    alt: "tea in a cup"
+                },
+                {
+                    id: 41,
+                    name: "Cold drink",
+                    description: "random 1 litre colddrink .<br>(1 litre)",
+                    price: 50,
+                    image:"https://gadegal-homestay.himwebx.com/wp-content/uploads/2023/10/cold-drink.jpeg",
+                    alt: "cold drink in a cup"
+                },
+                {
+                    id: 42,
+                    name: "Snacks",
+                    description: "indian snacks to enjoy with bevrages.<br>(1 bowl)",
+                    price: 50,
+                    image:"https://www.dairyprocessing.com/ext/resources/2023/12/22/AdobeStock_194799592.jpg?height=667&t=1703268626&width=1080",
+                    alt: "snacks in a plate"
+                },
+                
+
+                
+            ];
+
+            // Cart data
+            let cart = JSON.parse(localStorage.getItem('spicedelightCart')) || [];
+            
+            // DOM elements
+            const menuItemsContainer = document.getElementById('menu-items');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartTotalAmount = document.getElementById('cart-total-amount');
+            const cartCount = document.getElementById('cart-count');
+            const cartToggle = document.getElementById('cart-toggle');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCart = document.getElementById('close-cart');
+            const overlay = document.getElementById('overlay');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const notificationArea = document.getElementById('notification-area');
+            
+            // Format currency with Indian Rupee symbol
+            function formatCurrency(amount) {
+                return '' + amount.toFixed(2);
+            }
+
+            // Render menu items
+            function renderMenuItems() {
+                menuItemsContainer.innerHTML = '';
+                menuItems.forEach(item => {
+                    const menuItem = document.createElement('div');
+                    menuItem.className = 'menu-item';
+                    menuItem.innerHTML = `
+                        <div class="menu-item-img">
+                            <img src="${item.image}" alt="${item.alt}" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>${item.name}</h3>
+                            <p>${item.description}</p>
+                            <div class="price">
+                                <span>${formatCurrency(item.price)}</span>
+                                <button class="add-to-cart" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}" data-image="${item.image}">Add to Cart</button>
+                            </div>
+                        </div>
+                    `;
+                    menuItemsContainer.appendChild(menuItem);
+                });
+
+                // Add event listeners to add to cart buttons
+                document.querySelectorAll('.add-to-cart').forEach(button => {
+                    button.addEventListener('click', addToCart);
+                });
+            }
+
+            // Add item to cart
+            function addToCart(e) {
+                const id = e.target.getAttribute('data-id');
+                const name = e.target.getAttribute('data-name');
+                const price = parseFloat(e.target.getAttribute('data-price'));
+                const image = e.target.getAttribute('data-image');
+                
+                // Check if item already exists in cart
+                const existingItem = cart.find(item => item.id === id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id,
+                        name,
+                        price,
+                        image,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                showNotification('success', `<i class="fas fa-check-circle"></i> ${name} added to cart!`);
+                
+                // Vibrate phone if supported
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(100);
+                }
+            }
+
+            // Update cart
+            function updateCart() {
+                saveCartToLocalStorage();
+                renderCartItems();
+                updateCartTotals();
+                updateCartCount();
+            }
+
+            // Save cart to localStorage
+            function saveCartToLocalStorage() {
+                localStorage.setItem('spicedelightCart', JSON.stringify(cart));
+            }
+
+            // Render cart items
+            function renderCartItems() {
+                cartItemsContainer.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="cart-empty">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>Your cart is empty</p>
+                            <p>Add delicious Indian dishes from our menu</p>
+                            <button class="btn btn-secondary" id="close-empty-cart">Explore Menu</button>
+                        </div>
+                    `;
+                    
+                    document.getElementById('close-empty-cart').addEventListener('click', () => {
+                        cartModal.classList.remove('active');
+                        overlay.classList.remove('active');
+                    });
+                    
+                    return;
+                }
+                
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy">
+                        </div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-item-price">${formatCurrency(item.price)}</p>
+                            <div class="cart-item-controls">
+                                <div class="cart-item-quantity">
+                                    <button class="decrease-quantity" data-id="${item.id}">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button class="increase-quantity" data-id="${item.id}">+</button>
+                                </div>
+                                <span class="remove-item" data-id="${item.id}"><i class="fas fa-trash"></i></span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    cartItemsContainer.appendChild(cartItem);
+                });
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.decrease-quantity').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        
+                        if (item.quantity > 1) {
+                            item.quantity -= 1;
+                            showNotification('info', `<i class="fas fa-info-circle"></i> ${item.name} quantity decreased`);
+                        } else {
+                            cart = cart.filter(item => item.id !== id);
+                            showNotification('warning', `<i class="fas fa-exclamation-circle"></i> ${item.name} removed from cart`);
+                        }
+                        
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.increase-quantity').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        
+                        item.quantity += 1;
+                        showNotification('info', `<i class="fas fa-info-circle"></i> ${item.name} quantity increased`);
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const itemIndex = cart.findIndex(item => item.id === id);
+                        const itemName = cart[itemIndex].name;
+                        
+                        cart.splice(itemIndex, 1);
+                        showNotification('error', `<i class="fas fa-times-circle"></i> ${itemName} removed from cart`);
+                        updateCart();
+                    });
+                });
+            }
+
+            // Update cart totals
+            function updateCartTotals() {
+                const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                const deliveryFee = 49;
+                const total = subtotal + deliveryFee;
+                
+                cartSubtotal.textContent = formatCurrency(subtotal);
+                cartTotalAmount.textContent = formatCurrency(total);
+            }
+
+            // Update cart count
+            function updateCartCount() {
+                const count = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = count;
+                
+                // Animate cart count when it changes
+                if (count > 0) {
+                    cartCount.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        cartCount.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            }
+
+            // Show notification
+            function showNotification(type, message) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = message;
+                
+                notificationArea.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.classList.add('hide');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 3000);
+            }
+
+            // Toggle cart modal
+            function toggleCartModal() {
+                cartModal.classList.toggle('active');
+                overlay.classList.toggle('active');
+                renderCartItems();
+            }
+
+            // Event listeners
+            cartToggle.addEventListener('click', toggleCartModal);
+            closeCart.addEventListener('click', toggleCartModal);
+            overlay.addEventListener('click', toggleCartModal);
+            
+            // Toggle mobile menu
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // Handle contact form submission
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                showNotification('success', `<i class="fas fa-check-circle"></i> Thank you, ${name}! We'll contact you soon.`);
+                this.reset();
+            });
+
+            // Handle newsletter form submission
+            document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('success', `<i class="fas fa-check-circle"></i> Thanks for subscribing to our newsletter!`);
+                this.reset();
+            });
+
+            // Payment Integration - Redirect to payment.html
+            const proceedToCheckoutBtn = document.getElementById('proceed-to-checkout-btn');
+
+            if (proceedToCheckoutBtn) {
+                proceedToCheckoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault(); // Prevent default button behavior
+
+                    const totalAmountSpan = document.getElementById('cart-total-amount');
+                    const totalAmountText = totalAmountSpan ? totalAmountSpan.textContent : '₹0.00';
+                    const totalAmount = parseFloat(totalAmountText.replace('₹', ''));
+
+                    if (cart.length === 0) {
+                        showNotification('warning', '<i class="fas fa-exclamation-triangle"></i> Your cart is empty. Please add items before proceeding to checkout.');
+                        return;
+                    }
+
+                    if (totalAmount > 0) {
+                        // Redirect to payment.html with the total amount as a query parameter
+                        window.location.href = `payment.html?amount=${totalAmount.toFixed(2)}`;
+                    } else {
+                        showNotification('warning', '<i class="fas fa-exclamation-triangle"></i> Total amount is zero. Please add items to your cart.');
+                    }
+                });
+            }
+
+            // Initialize the app
+            renderMenuItems();
+            renderCartItems();
+            updateCartTotals();
+            updateCartCount();
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Image error handling
+            document.querySelectorAll('img').forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'https://placehold.co/300x200?text=Food+Image';
+                    this.alt = 'Placeholder food image';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
